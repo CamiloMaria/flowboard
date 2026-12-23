@@ -10,7 +10,7 @@ A real-time collaborative Kanban board that demonstrates mastery of WebSockets, 
 
 - **Timeline**: Solo developer, 6-8 weeks (~80-100 hours). The dual WebSocket integration and demo bot choreography each have sharp edges that will eat debugging time.
 - **Tech stack**: NestJS + React + PostgreSQL + Redis + Prisma (decided). See `design-doc.md` for the full stack table.
-- **Deployment**: Railway (backend + PostgreSQL + Redis) + Vercel (frontend). Docker Compose for local dev.
+- **Deployment**: Oracle Cloud VM (API + PostgreSQL + Redis, `docker-compose.prod.yml`) + Vercel (frontend). The backend has been stopped since 2026-08-03: do not start it unless Camilo asks. `.github/workflows/deploy.yml` starts it over SSH on a push to `main` that touches `apps/api/**`, `packages/shared/**`, `Dockerfile`, `docker-compose.prod.yml` or `pnpm-lock.yaml`; the remote only has `master`, so do not create `main` or retarget the workflow unless he asks. A push to `master` deploys the web app to Production through Vercel. Docker Compose for local dev.
 - **Code quality**: Recruiters will open random source files. Clean, well-typed code with consistent patterns is a hard constraint.
 - **Design**: Dark-only theme per `DESIGN.md`. No light mode toggle.
 
